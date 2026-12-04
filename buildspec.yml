@@ -10,4 +10,4 @@ phases:
       - printf "%s\n" "$SSH_KEY" | tr -d '\r' > key.pem
       - chmod 600 key.pem
       - scp -o StrictHostKeyChecking=no -i key.pem index.html admin@3.104.77.47:/tmp/index.html
-      - ssh -o StrictHostKeyChecking=no -i key.pem admin@3.104.77.47 "sudo mv /tmp/index.html /var/www/html/index.html"
+      - ssh -o StrictHostKeyChecking=no -i key.pem admin@3.104.77.47 "sudo mkdir -p /var/www/html && sudo mv /tmp/index.html /var/www/html/index.html"
