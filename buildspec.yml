@@ -1,0 +1,12 @@
+version: 0.2
+
+env:
+  parameter-store:
+    SSH_KEY: "/lightsail/ssh-key"
+
+phases:
+  build:
+    commands:
+      - echo "$SSH_KEY" > key.pem
+      - chmod 600 key.pem
+      - scp -o StrictHostKeyChecking=no -i key.pem index.html bitnami@3.104.77.47:/opt/bitnami/nginx/html/index.html
